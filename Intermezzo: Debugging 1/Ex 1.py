@@ -1,10 +1,17 @@
-def say_hello(name):
-    return f"hello {name}"
+def factorial(n):
+    product = 1
+    print(f"at the start product is {product}")
+    while n > 0:
+        n -= 1
+        print(f"we multiply {product} by {n}")
+        product *= n
+        print(f"we get {product}")
 
+    return product
 
-# Intended output:
-#
-# > say_hello("kay")
-# => "hello kay"
+print(f"""
+ Running: factorial(5)
+Expected: 120
+  Actual: {factorial(5)}
+""")
 
-print(say_hello("kay"))
