@@ -6,13 +6,13 @@ Copy this into a `recipe.md` in your project and fill it out.
 
 _Put or write the user story here. Add any clarifying notes you might have._
 
-As a user
-So that I can keep track of my tasks
-I want a program that I can add todo tasks to and see a list of them.
+> As a user
+> So that I can keep _track_ of my tasks
+> I want a program that I can _add_ todo tasks to and see a _list_ of them.
 
-As a user
-So that I can focus on tasks to complete
-I want to mark tasks as complete and have them disappear from the list.
+> As a user
+> So that I can focus on tasks to complete
+> I want to mark tasks as _complete_ and have them _disappear_ from the list.
 
 * We may want to look through multiple tasks
 * Tasks are dictionaries, with key: value as status (completed/ incomplete): task string
@@ -25,32 +25,24 @@ _Include the initializer, public properties, and public methods with all paramet
 ```python
 # EXAMPLE
 
-class Reminder:
-    # User-facing properties:
-    #   name: string
-
-    def __init__(self, name):
+class TaskTracker():
+    def add(self, task):
         # Parameters:
-        #   name: string
-        # Side effects:
-        #   Sets the name property of the self object
-        pass # No code here yet
+        # task: string, representing a task
+        pass
 
-    def remind_me_to(self, task):
-        # Parameters:
-        #   task: string representing a single task
+    def list_incomplete(self):
         # Returns:
-        #   Nothing
-        # Side-effects
-        #   Saves the task to the self object
-        pass # No code here yet
+        # A list of incomplete tasks
+        pass
 
-    def remind(self):
-        # Returns:
-        #   A string reminding the user to do the task
-        # Side-effects:
-        #   Throws an exception if no task is set
-        pass # No code here yet
+    def mark_complete(self, index):
+        # Parameters: 
+        #   index: an integer representing the task to complete
+        # Side-effect:
+        #   Removes the task at index from the list of tasks
+        pass
+
 ```
 
 ## 3. Create Examples as Tests
@@ -58,30 +50,62 @@ class Reminder:
 _Make a list of examples of how the class will behave in different situations._
 
 ``` python
-# EXAMPLE
+"""
+Initially, there are no tasks
+"""
+tracker = TaskTracker()
+tracker.list_incomplete() # => []
 
 """
-Given a name and a task
-#remind reminds the user to do the task
+When we add a task
+It is reflected in the list of tasks
 """
-reminder = Reminder("Kay")
-reminder.remind_me_to("Walk the dog")
-reminder.remind() # => "Walk the dog, Kay!"
+tracker = TaskTracker()
+tracker.add("Walk the dog")
+tracker.list_incomplete() # => ["Walk the dog"]
 
 """
-Given a name and no task
-#remind raises an exception
+When we add multiple tasks
+They are all reflected in the list of tasks
 """
-reminder = Reminder("Kay")
-reminder.remind() # raises an error with the message "No task set."
+tracker = TaskTracker()
+tracker.add("Walk the dog")
+tracker.add("Walk the cat")
+tracker.add("Walk the frog")
+tracker.list_incomplete() 
+    # => ["Walk the dog", "Walk the cat", "Walk the frog"]
 
 """
-Given a name and an empty task
-#remind still reminds the user to do the task, even though it looks odd
+When we add multiple tasks
+And mark one as complete
+It disappears from the task list
 """
-reminder = Reminder("Kay")
-reminder.remind_me_to("")
-reminder.remind() # => ", Kay!"
+tracker = TaskTracker()
+tracker.add("Walk the dog")
+tracker.add("Walk the cat")
+tracker.add("Walk the frog")
+tracker.mark_complete(1) 
+tracker.list_incomplete() 
+    # => ["Walk the dog", "Walk the frog"]
+
+
+"""
+If we try to mark a track complete that does not exist (too low)
+It raises an error
+"""
+tracker = TaskTracker()
+tracker.add("Walk the dog")
+tracker.mark_complete(-1) # Raise an error "No such task to mark complete"
+tracker.list_incomplete() # => ["Walk the dog"]
+
+"""
+If we try to mark a track complete that does not exist (too high)
+It raises an error
+"""
+tracker = TaskTracker()
+tracker.add("Walk the dog")
+tracker.list_incomplete(2) # Raise an error "No such task to mark complete"
+tracker.list_incomplete() # => ["Walk the dog"]
 ```
 
 _Encode each example as a test. You can add to the above list as you go._
